@@ -4,7 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoZone · Estoque Touch</title>
-<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--bg:#f4f4f2;--sf:#fff;--tx:#1d1d1f;--mu:#6a6d73;--ln:#e0e0db;--or:#f26b21;--preta:#25272b;--cinza:#9aa0a6;--azul:#1e73d2;--bad:#c62828;--wr:#b26a00;--ok:#2e7d32;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161718;--sf:#222426;--tx:#f0efec;--mu:#a0a3a8;--ln:#383b3e;--preta:#0a0a0a;--cinza:#8b9096;--azul:#3f8fe6;--bad:#ef6a6a;--wr:#f0b34a;--ok:#6fcf7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161718;--sf:#222426;--tx:#f0efec;--mu:#a0a3a8;--ln:#383b3e;--preta:#0a0a0a;--cinza:#8b9096;--azul:#3f8fe6;--bad:#ef6a6a;--wr:#f0b34a;--ok:#6fcf7f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--or);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .sp{flex:1}
+.logo{font:italic 900 1.8rem/1 "Arial Black",Arial,sans-serif;letter-spacing:-1px;padding-bottom:6px;border-bottom:4px solid #fff}
+nav{display:flex;overflow-x:auto;background:var(--sf);border-bottom:1px solid var(--ln)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:13px 16px;font-weight:500;white-space:nowrap}
+nav button.on{border-bottom-color:var(--or);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h2{font-size:1.05rem;margin:22px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sm{color:var(--mu);font-weight:400;font-size:.85rem}
+.leg{display:flex;gap:6px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ln));border-radius:10px;padding:12px}
+.card b{display:block;font-size:1.9rem;line-height:1.1}
+.card span{color:var(--mu);font-size:.85rem;display:block;margin-bottom:4px}
+.card[data-m]{cursor:pointer}
+.ch{display:inline-block;min-width:34px;text-align:center;padding:1px 8px;border-radius:10px;font-weight:600;font-size:.85rem;margin-right:3px;color:#fff;outline:1px solid var(--ln)}
+.ch.p{background:var(--preta)}.ch.c{background:var(--cinza);color:#111}.ch.a{background:var(--azul)}
+.tg{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.75rem;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.tg.bad{color:var(--bad)}.tg.wr{color:var(--wr)}.tg.ok{color:var(--ok)}
+.alert{margin:12px 0;padding:10px 12px;border-left:4px solid var(--bad);background:var(--sf);border-radius:6px;font-weight:600}
+button,input,select{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 12px}
+button{cursor:pointer}
+button.pri{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+input[type=number]{width:80px;padding:6px 8px}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mu);gap:3px}
+.seg{display:flex;gap:6px}.seg button{min-width:64px;font-weight:700}.seg button.on{background:var(--or);border-color:var(--or);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.pp{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:10px;padding:10px}
+.pp.on{border-left-color:var(--or)}
+.pph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pph .sp{flex:1}
+.bd{font-size:.75rem;padding:1px 8px;border-radius:10px;background:var(--bg);color:var(--mu)}
+.pp.on .bd{background:var(--or);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ctl select,td select{padding:4px 6px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--ln);font-size:.88rem;white-space:nowrap}
+th{color:var(--mu);font-weight:600}
+td input[type=number]{width:60px;padding:3px 5px}
+td button{padding:3px 8px}
+tr.crit td:first-child{border-left:4px solid var(--bad)}
+#msg{min-height:1.4em;padding:0 16px;max-width:1000px;margin:8px auto 0;font-weight:600}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--bad)}
+textarea{width:100%;min-height:90px;font:12px monospace;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px}
+.empty{color:var(--mu);padding:8px 0}
+.login{max-width:360px;margin:40px 16px;padding:20px;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+@media (min-width:420px){.login{margin:40px auto}}
+.login label{margin-bottom:12px}.login input{width:100%}
+</style>
 </head>
 <body>
 <noscript>Ative o JavaScript para usar o sistema.</noscript>
@@ -60,9 +118,163 @@
 </main>
 </div>
 
-<script src="js/dados.js"></script>
-<script src="js/regras.js"></script>
-<script src="js/telas.js"></script>
-<script src="js/eventos.js"></script>
-</body>
+<script>
+/* Dados: constantes, estado, armazenamento local e tabelas de paletes */
+const MEZ={CR:[['CRD','CRE'],['CRF','CRG']],PA:[['PAB','PAC'],['PAD','PAE'],['PAF','PAG']],PB:[['PBB','PBC'],['PBD','PBE'],['PBF','PBG']]};
+const RES='RESERVA',KEY='estoque-touch-v2',nm={p:'preta',c:'cinza',a:'azul'},CO=['c','p','a'];
+const PPS=[],LV=[],LVOF={};
+Object.entries(MEZ).forEach(([m,fl])=>fl.forEach((cs,i)=>{const n=m+' '+(i+1)+'º';LV.push({n,cs});cs.forEach(c=>{PPS.push(c+'-PP1',c+'-PP2');LVOF[c+'-PP1']=LVOF[c+'-PP2']=n})}));
+const locs=[RES,...PPS];
+let S,M='CR',TAB='sum',U=null,PLAN,EM=false,SERVER=false,TOKEN=null;
+const $=id=>document.getElementById(id),H=(id,h)=>{$(id).innerHTML=h};
+const USERS=()=>[{u:'gestor',s:'gestor123',r:'g',n:'Gestor'},{u:'operador1',s:'op123',r:'o',n:'Operador 1'},{u:'operador2',s:'op123',r:'o',n:'Operador 2'}];
+function seed(){const Z=(c,p,a)=>({c,p,a});return{n:10,p:[{id:'R001',c:300,p:0,a:0,l:RES,g:Z(100,0,0)},{id:'R002',c:200,p:0,a:0,l:RES,g:Z(200,0,0)},{id:'R003',c:0,p:100,a:60,l:RES,g:Z(0,40,0)},{id:'P004',c:150,p:0,a:0,l:'CRD-PP1',g:Z(0,0,0)},{id:'P005',c:5,p:20,a:0,l:'CRD-PP2',g:Z(5,20,0)},{id:'P006',c:210,p:0,a:0,l:'PAB-PP1',g:Z(0,0,0)}],pp:{'CRD-PP1':{on:1,s:Z(9,0,0),sg:Z(0,0,0)}},par:{d:200,t:2},us:USERS(),rq:[]}}
+function norm(){S.p.forEach(x=>{if(!x.g)x.g=x.t==='G'?{c:x.c,p:x.p,a:x.a}:gz();delete x.t});S.pp=S.pp||{};Object.values(S.pp).forEach(q=>{if(!q.sg)q.sg=q.t==='G'?{...q.s}:gz();delete q.t});S.par=Object.assign({d:200,t:2},S.par);S.us=S.us&&S.us.length?S.us:USERS();S.rq=S.rq||[];S.rq.forEach(r=>r.en=r.en||[])}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.p))S=seed();norm()}
+function save(){if(SERVER)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const sum=a=>a.reduce((t,x)=>({p:t.p+x.p,c:t.c+x.c,a:t.a+x.a}),{p:0,c:0,a:0});
+const tt=s=>s.p+s.c+s.a,at=l=>S.p.filter(x=>x.l===l),resQ=k=>at(RES).reduce((t,x)=>t+x[k],0);
+const chips=s=>`<span class="ch c" title="Cinzas">${s.c}</span><span class="ch p" title="Pretas">${s.p}</span><span class="ch a" title="Azuis">${s.a}</span>`;
+const emUso=()=>sum(Object.values(S.pp).filter(q=>q.on).map(q=>q.s));
+const gz=()=>({c:0,p:0,a:0}),rem=r=>{const e=sum(r.en||[]);return{c:Math.max(0,r.c-e.c),p:Math.max(0,r.p-e.p),a:Math.max(0,r.a-e.a)}};
+const rqSum=l=>sum(S.rq.filter(r=>r.st==='pend'&&(!l||r.pp===l)).map(rem));
+const fmt=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const opts=cur=>locs.map(l=>`<option value="${l}"${l===cur?' selected':''}>${l===RES?'Reserva':l.replace('-PP',' · PP')}</option>`).join('');
+const szSum=t=>{const g=sum(S.p.map(x=>x.g).concat(Object.values(S.pp).filter(q=>q.on).map(q=>q.sg||gz()))),a=sum(S.p.concat([emUso()]));return t==='G'?g:{c:a.c-g.c,p:a.p-g.p,a:a.a-g.a}};
+const PG=x=>({P:{c:x.c-x.g.c,p:x.p-x.g.p,a:x.a-x.g.a},G:{...x.g}}),NC={c:'Cinza',p:'Preta',a:'Azul'};
+function row(x){const v=PG(x);return `<tr><td><b>${x.id}</b></td>`+CO.flatMap(k=>['P','G'].map(z=>`<td><input type="number" min="0" value="${v[z][k]}" data-id="${x.id}" data-f="${k}${z}" aria-label="${nm[k]}s ${z}"></td>`)).join('')+`<td><b>${tt(x)}</b></td><td><select data-id="${x.id}" data-mv="1" aria-label="Mover para">${opts(x.l)}</select></td><td><button data-del="${x.id}">Excluir</button></td></tr>`}
+const table=list=>list.length?`<div class="sc"><table><tr><th>Palete</th>${CO.flatMap(k=>['P','G'].map(z=>`<th>${NC[k]} ${z}</th>`)).join('')}<th>Total</th><th>Mover para</th><th></th></tr>${list.map(row).join('')}</table></div>`:'<div class="empty">Nenhum palete.</div>';
+/* Regras: reserva, plano de abastecimento, API local e modo servidor */
+/* reserva e estoque */
+function pick(list,k,q,commit){const o=[];let r=q;for(const x of list){if(r<=0)break;const d=Math.min(x[k],r);if(d>0){const g=Math.max(0,d-(x[k]-x.g[k]));o.push({id:x.id,q:d,g});r-=d;if(commit){x[k]-=d;x.g[k]-=g}}}return r>0?null:o}
+function take(list,k,q){return pick(list,k,q)?pick(list,k,q,1):null}
+const clean=()=>{S.p=S.p.filter(x=>x.p+x.c+x.a>0)};
+function give(k,q,g){let d=S.p.find(x=>x.id==='DEVOLUCAO');if(!d){d={id:'DEVOLUCAO',p:0,c:0,a:0,l:RES,g:gz()};S.p.push(d)}d[k]+=q;d.g[k]+=g}
+const done=m=>{save();render();return{ok:true,msg:m}},fail=m=>({ok:false,msg:m});
+function msg(m,ok){const e=$('msg');e.textContent=m;e.className=ok?'ok':'err'}
+const R=r=>msg(r.msg,r.ok);
+/* plano de abastecimento (gestão) */
+function plano(){const D=S.par.d,T=S.par.t,av={c:resQ('c'),p:resQ('p'),a:resQ('a')},pd=rqSum();CO.forEach(k=>av[k]=Math.max(0,av[k]-pd[k]));
+ const rows=PPS.map(l=>{const on=!!(S.pp[l]&&S.pp[l].on),st=sum(at(l)),pe=rqSum(l),need=D+(on?0:9)+9*T,falta=Math.max(0,need-st.c-pe.c);return{l,nivel:LVOF[l],on,st,pe,need,falta,ratio:(st.c+pe.c)/need}});
+ const tf=rows.reduce((t,r)=>t+r.falta,0),emerg=tf>av.c;
+ rows.forEach(r=>{const ok=r.st.c>=9||(emerg&&(r.st.p>=9||r.st.a>=9));r.semIni=!r.on&&!ok;r.semTroca=r.on&&!ok;r.crit=r.semIni||r.semTroca});
+ rows.sort((a,b)=>(b.crit-a.crit)||a.ratio-b.ratio||a.l.localeCompare(b.l));
+ const z={...av};rows.forEach(r=>{const g=Math.min(r.falta,z.c);z.c-=g;let rest=r.falta-g,pr=0,az=0;if(emerg&&rest>0){pr=Math.min(rest,z.p);z.p-=pr;az=Math.min(rest-pr,z.a);z.a-=az}r.sug={c:g,p:pr,a:az}});
+ return{rows,emerg,av,tf}}
+const API=window.EstoqueAPI={
+ resumo(){return{total:sum(S.p.concat([emUso()])),reserva:sum(at(RES)),emUso:emUso()}},
+ plano,
+
+ iniciarPassada(l,k='c'){if(!PPS.includes(l))return fail('Passa-palete inválido');if(S.pp[l]&&S.pp[l].on)return fail('Passada já ativa');if(k!=='c'&&!plano().emerg)return fail('Só caixa cinza começa passada. Pretas e azuis apenas em emergência.');
+  const t=take(at(l),k,9);if(!t)return fail('Sem 9 caixas '+nm[k]+'s neste passa-palete. Peça abastecimento.');const gs=t.reduce((n,x)=>n+x.g,0);S.pp[l]={on:1,s:{p:0,c:0,a:0,[k]:9},sg:{p:0,c:0,a:0,[k]:gs}};clean();return done(l+' iniciada com 9 '+nm[k]+'s do próprio passa-palete.')},
+ trocarCaixas(l,k='c'){const q=S.pp[l];if(!q||!q.on)return fail('Inicie a passada primeiro');if(k!=='c'&&!plano().emerg)return fail('Só caixa cinza troca. Pretas e azuis apenas em emergência.');
+  const t=take(at(l),k,9);if(!t)return fail('Sem 9 caixas '+nm[k]+'s neste passa-palete. Peça abastecimento.');const gs=t.reduce((n,x)=>n+x.g,0);CO.forEach(c=>q.s[c]&&give(c,q.s[c],q.sg[c]));S.pp[l]={on:1,s:{p:0,c:0,a:0,[k]:9},sg:{p:0,c:0,a:0,[k]:gs}};clean();return done(l+': troca feita, as 9 antigas voltaram à reserva.')},
+ encerrarPassada(l){const q=S.pp[l];if(!q||!q.on)return fail('Passada não está ativa');CO.forEach(c=>q.s[c]&&give(c,q.s[c],q.sg[c]));S.pp[l]={on:0,s:gz(),sg:gz()};return done(l+' encerrada: caixas devolvidas à reserva.')},
+ pedir(l,q,by){if(!PPS.includes(l))return fail('Passa-palete inválido');const c=q.c|0,p=q.p|0,a=q.a|0;if(c+p+a<1)return fail('Nada a pedir para '+l);S.rq.push({id:'R'+String(S.n++).padStart(3,'0'),pp:l,c,p,a,st:'pend',by:by||'api',at:Date.now()});return done('Pedido criado para '+l+'.')},
+ pedirTodos(by){const rs=plano().rows.filter(r=>tt(r.sug)>0);if(!rs.length)return fail('Nada a pedir.');rs.forEach(r=>S.rq.push({id:'R'+String(S.n++).padStart(3,'0'),pp:r.l,c:r.sug.c,p:r.sug.p,a:r.sug.a,st:'pend',by:by||'api',at:Date.now()}));return done(rs.length+' pedidos criados, do mais urgente ao menos urgente.')},
+
+ abastecer(id,op,pid){const r=S.rq.find(q=>q.id===id);if(!r||r.st!=='pend')return fail('Pedido não está pendente');
+  const x=S.p.find(q=>q.id===pid&&q.l===RES);if(!x)return fail('Informe um palete que esteja na reserva');
+  const m=rem(r);if(!CO.some(k=>m[k]>0&&x[k]>0))return fail('Esse palete não tem as caixas que o pedido ainda precisa');
+  x.l=r.pp;r.en=(r.en||[]).concat([{op,at:Date.now(),pid:x.id,c:x.c,p:x.p,a:x.a,g:{...x.g}}]);const m2=rem(r);if(!CO.some(k=>m2[k]>0)){r.st='ok';r.op=op;r.at2=Date.now()}
+  return done('Palete '+x.id+' deixado em '+r.pp+(r.st==='ok'?'. Pedido concluído.':'. Ainda faltam caixas no pedido.'))},
+ exportarJSON:()=>JSON.stringify(S),
+ importarJSON(t){try{const o=JSON.parse(t);if(!Array.isArray(o.p))throw 0;S=o;norm();return done('Dados importados.')}catch(e){return fail('JSON inválido')}}};
+/* modo servidor: usa a API REST quando o index.html é servido por server/server.js */
+async function call(m,p,b){try{const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json',...(TOKEN?{Authorization:'Bearer '+TOKEN}:{})},body:b?JSON.stringify(b):undefined}),j=await r.json().catch(()=>({}));
+ if(r.status===401&&TOKEN){U=null;TOKEN=null;render()}
+ return{ok:r.ok,msg:j.msg||j.erro||(r.ok?'OK':'Erro '+r.status),data:j}}catch(e){return{ok:false,msg:'Servidor indisponível.',data:{}}}}
+async function refresh(){const r=await call('GET','api/estado');if(r.ok){S=r.data;S.us=S.us||[];render()}}
+async function mut(m,p,b,lf){if(!SERVER){lf();save();render();return}const r=await call(m,p,b);if(r.ok)await refresh();else msg(r.msg,0)}
+const LOC=Object.assign({},API),RMT={iniciarPassada:(l,k)=>['POST','api/passadas/'+l+'/iniciar',{cor:k||'c'}],trocarCaixas:(l,k)=>['POST','api/passadas/'+l+'/trocar',{cor:k||'c'}],encerrarPassada:l=>['POST','api/passadas/'+l+'/encerrar'],pedir:(l,x)=>['POST','api/pedidos',{pedidos:[{pp:l,c:x.c,p:x.p,a:x.a}]}],abastecer:(id,op,pid)=>['POST','api/pedidos/'+id+'/abastecer',{palete:pid}]};
+Object.keys(RMT).forEach(n=>API[n]=async(...a)=>{if(!SERVER)return LOC[n](...a);const [m,p,b]=RMT[n](...a),r=await call(m,p,b);if(r.ok)await refresh();return r});
+API.pedirTodos=async by=>{if(!SERVER)return LOC.pedirTodos(by);const rs=plano().rows.filter(r=>tt(r.sug)>0);if(!rs.length)return fail('Nada a pedir.');const r=await call('POST','api/pedidos',{pedidos:rs.map(r=>({pp:r.l,...r.sug}))});if(r.ok)await refresh();return r};
+API.importarJSON=t=>SERVER?fail('Importação só no modo local. No servidor, use a API.'):LOC.importarJSON(t);
+/* Telas: passa-paletes, gestão, operador e render */
+/* telas */
+function ctl(l){const q=S.pp[l]||{on:0},sel=EM?`<select data-k2="k" aria-label="Cor">${CO.map(x=>`<option value="${x}">${nm[x]}</option>`).join('')}</select>`:'';
+ return q.on?`<div class="ctl"><span class="sm">Em uso:</span>${chips(q.s)}${sel}<button data-act="troc" data-pp="${l}">Trocar (9)</button><button data-act="enc" data-pp="${l}">Encerrar</button></div>`:`<div class="ctl">${sel}<button class="pri" data-act="ini" data-pp="${l}">Iniciar passada (9)</button></div>`}
+function ppCard(l,c,n){const list=at(l),on=S.pp[l]&&S.pp[l].on;return `<div class="pp${on?' on':''}"><div class="pph"><b>${c} · passa-palete ${n}</b><span class="bd">${on?'Ativa':'Parada'}</span><span class="sp"></span>${chips(sum(list))}</div>${ctl(l)}${list.length?table(list):''}</div>`}
+const tag=r=>r.semIni?'<span class="tg bad">SEM CAIXAS P/ COMEÇAR</span>':r.semTroca?'<span class="tg bad">SEM CAIXAS P/ TROCAR</span>':r.falta>0?'<span class="tg wr">Abastecer</span>':'<span class="tg ok">OK</span>';
+function rqTab(list,cols){return list.length?`<div class="sc"><table><tr><th>Pedido</th><th>Passa-palete</th><th>Quantidade</th>${cols.h}</tr>${list.map(r=>`<tr><td>${r.id}</td><td><b>${r.pp}</b> <span class="sm">${LVOF[r.pp]}</span></td><td>${chips(r)}</td>${cols.f(r)}</tr>`).join('')}</table></div>`:'<div class="empty">Nenhum registro.</div>'}
+function vG(){const P=PLAN,crit=P.rows.filter(r=>r.crit).length;
+ return `<div class="form"><label>Demanda por passa-palete (caixas/dia)<input type="number" min="0" value="${S.par.d}" data-par="d"></label><label>Trocas por dia<select data-par="t"><option${S.par.t==1?' selected':''}>1</option><option${S.par.t==2?' selected':''}>2</option></select></label><button class="pri" data-pall="1">Pedir todos</button></div>
+ <p class="sm">Necessário = demanda + 9 cinzas para começar (se parada) + 9 por troca. Só cinza começa ou troca. Pretas e azuis só em emergência.</p>`+
+ (P.emerg?`<div class="alert">EMERGÊNCIA: faltam ${P.tf} cinzas e a reserva livre tem ${P.av.c}. Orientar começar e trocar com pretas ou azuis.</div>`:'')+
+ (crit?`<div class="alert">${crit} passa-palete(s) sem caixas para começar ou trocar.</div>`:'')+
+ `<h2>Prioridade de abastecimento <span class="sm">do mais urgente ao menos urgente</span></h2><div class="sc"><table><tr><th>#</th><th>Nível</th><th>Passa-palete</th><th>Situação</th><th>No passa-palete</th><th>Necessário</th><th>Falta (cinza)</th><th>Pedir</th><th></th></tr>`+
+ P.rows.map((r,i)=>`<tr class="${r.crit?'crit':''}"><td>${i+1}</td><td>${r.nivel}</td><td><b>${r.l}</b></td><td>${tag(r)}</td><td>${chips(r.st)}</td><td>${r.need}</td><td><b>${r.falta}</b></td><td>${tt(r.sug)?chips(r.sug):'-'}${tt(r.pe)?' <span class="sm">+pendente</span>':''}</td><td>${tt(r.sug)?`<button data-ped="${r.l}">Pedir</button>`:''}</td></tr>`).join('')+'</table></div>'+
+ `<h2>Pedidos enviados aos operadores</h2>`+rqTab(S.rq.slice().reverse(),{h:'<th>Situação</th><th></th>',f:r=>r.st==='pend'?`<td><span class="tg wr">Pendente</span>${r.en&&r.en.length?' <span class="sm">faltam</span> '+chips(rem(r)):''}</td><td><button data-cx="${r.id}">Cancelar</button></td>`:`<td><span class="tg ok">Feito</span> ${r.op} ${fmt(r.at2)}</td><td></td>`})}
+function vO(){const pend=S.rq.filter(r=>r.st==='pend'),res=at(RES),
+ mine=S.rq.flatMap(r=>(r.en||[]).filter(e=>e.op===U.u).map(e=>({...e,pp:r.pp}))).sort((a,b)=>b.at-a.at),
+ gt=x=>{const g=x.g||gz();return 'P '+(tt(x)-tt(g))+' · G '+tt(g)},
+ pl=x=>CO.filter(k=>x[k]>0).map(k=>`${nm[k]} ${x[k]} (${x[k]-x.g[k]}P ${x.g[k]}G)`).join(', ');
+ return `<h2 style="margin-top:0">Pedidos do gestor <span class="sm">${pend.length} pendentes</span></h2>`+(pend.length?`<div class="sc"><table><tr><th>Pedido</th><th>Passa-palete</th><th>Faltam</th><th>Pedido por</th><th>Palete recolhido na reserva</th></tr>`+pend.map(r=>{const m=rem(r),el=res.filter(x=>CO.some(k=>m[k]>0&&x[k]>0));
+  return `<tr><td>${r.id}</td><td><b>${r.pp}</b> <span class="sm">${LVOF[r.pp]}</span></td><td>${chips(m)}</td><td>${r.by} ${fmt(r.at)}</td><td>${el.length?`<select data-k2="pal" aria-label="Palete da reserva">${el.map(x=>`<option value="${x.id}">${x.id} · ${pl(x)}</option>`).join('')}</select> <button class="pri" data-ab="${r.id}">Abastecer</button>`:'<span class="tg bad">reserva sem essas caixas</span>'}</td></tr>`}).join('')+'</table></div>':'<div class="empty">Nenhum pedido pendente.</div>')+
+ `<p class="sm">Escolha o palete que você recolheu na reserva. Ele sai da reserva e fica no passa-palete do pedido (aba Mezaninos), com todas as caixas que estão nele.</p><h2>Meu histórico de abastecimento</h2>`+(mine.length?`<div class="sc"><table><tr><th>Quando</th><th>Passa-palete</th><th>Palete deixado</th><th>Caixas</th><th>Tamanhos</th></tr>`+mine.map(e=>`<tr><td>${fmt(e.at)}</td><td><b>${e.pp}</b></td><td>${e.pid}</td><td>${chips(e)}</td><td>${gt(e)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Nenhum abastecimento ainda.</div>')}
+function render(){
+ PLAN=plano();EM=PLAN.emerg;const lg=!U;$('lg').hidden=!lg;$('app').hidden=lg;$('out').hidden=lg;$('who').textContent=U?U.n+' · '+(U.r==='g'?'Gestão':'Operador'):'';if(lg)return;
+ const G=U.r==='g',tabs=G?[['sum','Resumo'],['res','Reserva'],['mez','Mezaninos'],['est','Abastecimento'],['dat','Dados']]:[['res','Reserva'],['mez','Mezaninos'],['est','Abastecimento']];
+ if(!tabs.some(t=>t[0]===TAB))TAB=tabs[0][0];
+ H('nav',tabs.map(([k,n])=>`<button data-tab="${k}" class="${k===TAB?'on':''}">${n}</button>`).join(''));
+ const e=emUso(),r=sum(at(RES)),nv=sum(S.p.filter(x=>x.l!==RES)),all=sum(S.p.concat([e])),na=Object.values(S.pp).filter(q=>q.on).length;
+ const card=(t,n,c,ex,a)=>`<div class="card" style="--c:${c}"${a||''}><b>${n}</b><span>${t}</span>${ex||''}</div>`;
+ if(G)H('sum',`<div class="cards">${card('Total de caixas',tt(all),'var(--or)')}${card('Cinzas',all.c,'var(--cinza)')}${card('Pretas',all.p,'var(--preta)')}${card('Azuis',all.a,'var(--azul)')}</div>
+ <h2>Por tamanho</h2><div class="cards">${card('Pequenas (P)',tt(szSum('P')),'var(--cinza)',chips(szSum('P')))}${card('Grandes (G)',tt(szSum('G')),'var(--cinza)',chips(szSum('G')))}</div>
+ <h2>Onde estão</h2><div class="cards">${card('Reserva · '+at(RES).length+' paletes',tt(r),'var(--ln)',chips(r))}${card('Em uso · '+na+' passadas ativas',tt(e),'var(--or)',chips(e))}${card('Estoque nos passa-paletes',tt(nv),'var(--ln)',chips(nv))}</div>
+ <h2>Mezaninos <span class="sm">toque para abrir</span></h2><div class="cards">`+Object.keys(MEZ).map(m=>{const s=sum(S.p.filter(x=>x.l.startsWith(m)));return card('Mezanino '+m,tt(s),'var(--azul)',chips(s),` data-m="${m}"`)}).join('')+'</div>'+
+ (PLAN.emerg?`<div class="alert">EMERGÊNCIA: cinza insuficiente na reserva. Orientar uso de pretas ou azuis.</div>`:'')+(PLAN.rows.some(x=>x.crit)?`<div class="alert">${PLAN.rows.filter(x=>x.crit).length} passa-palete(s) sem caixas para começar ou trocar. Veja Abastecimento.</div>`:''));
+ const gR=sum(at(RES).map(x=>x.g)),rg='P: '+(tt(r)-tt(gR))+' · G: '+tt(gR);
+ $('hres').textContent=`Reserva: ${at(RES).length} paletes · ${tt(r)} caixas · ${rg}`;
+ H('res',table(at(RES)));
+ H('mez',`<div class="seg">${Object.keys(MEZ).map(m=>`<button data-m="${m}" class="${m===M?'on':''}">${m}</button>`).join('')}</div>`+MEZ[M].map((cs,i)=>{const fs=sum(S.p.filter(x=>cs.some(c=>x.l.startsWith(c+'-'))));
+  return `<h2>${i+1}º andar <span class="sm">${tt(fs)} caixas</span>${chips(fs)}</h2><div class="grid">`+cs.map(c=>[1,2].map(n=>ppCard(`${c}-PP${n}`,c,n)).join('')).join('')+'</div>'}).join(''));
+ H('est',G?vG():vO());
+ if(G)H('usr','<div class="sc"><table><tr><th>Usuário</th><th>Perfil</th><th></th></tr>'+S.us.map(x=>`<tr><td>${x.u}</td><td>${x.r==='g'?'Gestão':'Operador'}</td><td>${x.u===U.u?'':`<button data-rmu="${x.u}">Remover</button>`}</td></tr>`).join('')+'</table></div>');
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='t-'+TAB);
+}
+/* Eventos e inicialização */
+document.addEventListener('click',async e=>{const t=e.target,d=t.dataset||{};
+ if(d.tab){TAB=d.tab;render();return}
+ const mz=t.closest('[data-m]');if(mz){M=mz.dataset.m;TAB='mez';render();return}
+ if(d.del){await mut('DELETE','api/paletes/'+encodeURIComponent(d.del),0,()=>{S.p=S.p.filter(q=>q.id!==d.del)});return}
+ if(d.out){U=null;TOKEN=null;try{sessionStorage.removeItem('tu');sessionStorage.removeItem('tk')}catch(x){}render();return}
+ if(d.ped){R(await API.pedir(d.ped,PLAN.rows.find(x=>x.l===d.ped).sug,U.u));return}
+ if(d.pall){R(await API.pedirTodos(U.u));return}
+ if(d.ab){const sl=t.parentNode.querySelector('[data-k2=pal]');R(await API.abastecer(d.ab,U.u,sl&&sl.value));return}
+ if(d.cx){await mut('DELETE','api/pedidos/'+encodeURIComponent(d.cx),0,()=>{S.rq=S.rq.filter(q=>q.id!==d.cx)});return}
+ if(d.rmu){await mut('DELETE','api/usuarios/'+encodeURIComponent(d.rmu),0,()=>{S.us=S.us.filter(x=>x.u!==d.rmu)});return}
+ if(d.act){const ks=t.parentNode.querySelector('[data-k2=k]'),k=ks?ks.value:'c',l=d.pp;R(await(d.act==='ini'?API.iniciarPassada(l,k):d.act==='enc'?API.encerrarPassada(l):API.trocarCaixas(l,k)))}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset||{};
+ if(d.par){const v=Math.max(0,parseFloat(t.value)||0);await mut('PUT','api/parametros',{[d.par]:v},()=>{S.par[d.par]=v});return}
+ const x=S.p.find(q=>q.id===d.id);if(!x)return;let b,lf;
+ if(d.f){const k=d.f[0],z=d.f[1];b=PG(x);b[z][k]=Math.max(0,parseInt(t.value)||0);lf=()=>{CO.forEach(c=>{x[c]=b.P[c]+b.G[c];x.g[c]=b.G[c]})}}
+ else{b={local:t.value};lf=()=>{x.l=t.value}}
+ await mut('PATCH','api/paletes/'+encodeURIComponent(x.id),b,lf)});
+$('lb').onclick=$('lf').onkeydown=async e=>{if(e.type==='keydown'&&e.key!=='Enter')return;let f,em='Usuário ou senha inválidos.';const un=$('lu').value.trim().toLowerCase(),pw=$('lp').value;
+ if(SERVER){const r=await call('POST','api/login',{usuario:un,senha:pw});if(r.ok){TOKEN=r.data.token;f=r.data.user;try{sessionStorage.setItem('tk',TOKEN)}catch(x){}}else em=r.msg}
+ else f=S.us.find(x=>x.u===un&&x.s===pw);
+ if(!f){$('lm').textContent=em;return}U=f;$('lm').textContent='';$('lp').value='';try{sessionStorage.setItem('tu',f.u)}catch(x){}TAB=f.r==='g'?'sum':'est';if(SERVER)await refresh();else render()};
+$('add').onclick=async()=>{const g=i=>Math.max(0,parseInt($(i).value)||0),P={c:g('ncP'),p:g('npP'),a:g('naP')},G={c:g('ncG'),p:g('npG'),a:g('naG')},ty=$('nid').value.trim();
+ if(tt(P)+tt(G)===0){msg('Informe ao menos uma caixa.',0);return}
+ const clr=()=>{$('nid').value='';['ncP','ncG','npP','npG','naP','naG'].forEach(i=>$(i).value=0)};
+ if(SERVER){const r=await call('POST','api/paletes',{id:ty,local:$('nd').value,P,G});if(r.ok){clr();await refresh()}msg(r.msg,r.ok);return}
+ let id=ty||'P'+String(S.n++).padStart(3,'0');if(S.p.some(q=>q.id===id))id+='-'+(S.n++);
+ S.p.push({id,c:P.c+G.c,p:P.p+G.p,a:P.a+G.a,l:$('nd').value,g:{...G}});clr();save();render();msg('Palete '+id+' adicionado.',1)};
+$('au').onclick=async()=>{const u=$('nu').value.trim().toLowerCase(),s=$('ns').value;if(!u||!s){msg('Informe usuário e senha.',0);return}
+ if(SERVER){const r=await call('POST','api/usuarios',{usuario:u,senha:s,perfil:$('nr').value});if(r.ok){$('nu').value=$('ns').value='';await refresh()}msg(r.msg,r.ok);return}
+ if(S.us.some(x=>x.u===u)){msg('Usuário já existe.',0);return}
+ S.us.push({u,s,r:$('nr').value,n:u});$('nu').value=$('ns').value='';save();render();msg('Usuário criado.',1)};
+$('ex').onclick=()=>{$('js').value=API.exportarJSON()};
+$('im').onclick=()=>R(API.importarJSON($('js').value));
+const rb=$('reset');rb.onclick=async()=>{if(!rb.dataset.a){rb.dataset.a=1;rb.textContent='Clique de novo para confirmar';setTimeout(()=>{delete rb.dataset.a;rb.textContent='Zerar tudo'},3000);return}
+ delete rb.dataset.a;rb.textContent='Zerar tudo';await mut('POST','api/zerar',0,()=>{S={n:1,p:[],pp:{},par:S.par,us:S.us,rq:[]}})};
+(async()=>{load();
+ try{const r=await fetch('api/saude',{signal:AbortSignal.timeout(2500)});SERVER=r.ok&&(await r.json()).ok===true}catch(e){}
+ if(SERVER){S={n:1,p:[],pp:{},par:{d:200,t:2},us:[],rq:[]};try{TOKEN=sessionStorage.getItem('tk')}catch(e){}
+  if(TOKEN){const r=await call('GET','api/me');if(r.ok){U=r.data.user;await refresh()}else TOKEN=null}}
+ else try{U=S.us.find(x=>x.u===sessionStorage.getItem('tu'))||null}catch(e){}
+ if(U)TAB=U.r==='g'?'sum':'est';
+ $('demo').hidden=SERVER;$('nd').innerHTML=opts(RES);render()})();
+</script></body>
 </html>
